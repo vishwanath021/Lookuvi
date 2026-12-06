@@ -5,9 +5,10 @@ import { useState } from "react";
 /**
  * A catalogue card. `image: false` renders the beige placeholder and does not
  * request a file. Real photos keep that same beige box, with a soft shimmer,
- * until the file has painted.
+ * until the file has painted. `side="back"` shows /bridal/{id}-back.webp, only
+ * for looks whose catalogue entry sets `backImage`.
  */
-export function BridalLookCard({ id, name, image = true, priority = false }: { id: string; name: string; image?: boolean; priority?: boolean }) {
+export function BridalLookCard({ id, name, image = true, priority = false, side = "front" }: { id: string; name: string; image?: boolean; priority?: boolean; side?: "front" | "back" }) {
   const [phase, setPhase] = useState<"loading" | "ready" | "missing">(image ? "loading" : "missing");
   if (!image || phase === "missing") {
     return (
@@ -21,7 +22,7 @@ export function BridalLookCard({ id, name, image = true, priority = false }: { i
     <span className="relative block aspect-[3/4] overflow-hidden bg-[#F3E6D8]">
       {phase !== "ready" ? <span className="bridal-shimmer absolute inset-0" aria-hidden="true" /> : null}
       <img
-        src={`/bridal/${id}.webp`}
+        src={side === "back" ? `/bridal/${id}-back.webp` : `/bridal/${id}.webp`}
         alt=""
         width={768}
         height={1024}
