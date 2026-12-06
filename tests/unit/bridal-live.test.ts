@@ -159,3 +159,37 @@ describe("bridal hair catalogue photos", () => {
     expect(textOnly).toContain("The hairstyle comes from the written instruction");
   });
 });
+
+describe("Telugu wedding looks with a back photo", () => {
+  const added = [
+    "kanjivaram-red-gold",
+    "pelli-poola-jada",
+    "mangalagiri-maroon",
+    "pochampally-ikat-bride",
+    "dharmavaram-gold-bun",
+    "venkatagiri-ivory",
+    "kalyanam-yellow-green",
+    "royal-purple-pattu",
+  ];
+
+  it("keeps the original three first and appends the eight new looks", () => {
+    const wedding = looksForEvent("wedding");
+    expect(wedding).toHaveLength(11);
+    expect(wedding.slice(0, 3).map((look) => look.name)).toEqual(["Telugu Muhurtham Classic", "Telangana Gadwal Bride", "Andhra Uppada Bride"]);
+    expect(wedding.slice(3).map((look) => look.id)).toEqual(added);
+  });
+
+  it("resolves each new look as a Temple outfit with a back photo", () => {
+    for (const id of added) {
+      const look = bridalLookById(id);
+      expect(look).toMatchObject({ region: "Telugu", style: "temple", image: true, outfit: true, backImage: true, events: ["wedding"] });
+    }
+    expect(bridalStylesFor(BRIDAL_LOOKS).map((style) => style.label)).toEqual(["Temple & Traditional"]);
+  });
+
+  it("leaves every other look without a back photo", () => {
+    const others = BRIDAL_LOOKS.filter((look) => !added.includes(look.id));
+    expect(others).toHaveLength(11);
+    expect(others.every((look) => !look.backImage)).toBe(true);
+  });
+});

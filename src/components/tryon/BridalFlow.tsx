@@ -1026,7 +1026,7 @@ export function BridalFlow({ config }: { config: SalonConfig }) {
   );
 }
 
-function PhotoGrid({ step, label, hint, group, styles, style, onStyle, items, value, onChange }: { step: string; label: string; hint?: string; group: string; styles: { id: BridalStyleId; label: string }[]; style: BridalStyleId; onStyle: (id: BridalStyleId) => void; items: { id: string; name: string; image: boolean }[]; value: string; onChange: (id: string) => void }) {
+function PhotoGrid({ step, label, hint, group, styles, style, onStyle, items, value, onChange }: { step: string; label: string; hint?: string; group: string; styles: { id: BridalStyleId; label: string }[]; style: BridalStyleId; onStyle: (id: BridalStyleId) => void; items: { id: string; name: string; image: boolean; backImage?: boolean }[]; value: string; onChange: (id: string) => void }) {
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(12);
   const pills = visibleStylePills(styles);
@@ -1047,18 +1047,37 @@ function PhotoGrid({ step, label, hint, group, styles, style, onStyle, items, va
       )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="list" aria-label={group}>
         {visible.map((item, index) => (
-          <div key={item.id} role="listitem">
-            <button type="button" aria-pressed={item.id === value} className={`relative w-full overflow-hidden rounded-[14px] border bg-[#F3E6D8] text-left shadow-sm ${item.id === value ? "border-[var(--brand)] ring-2 ring-[var(--brand)]" : "border-line"}`} onClick={() => onChange(item.id)}>
-              {item.id === value ? <span className="check" aria-hidden="true">✓</span> : null}
-              <BridalLookCard id={item.id} name={item.name} image={item.image} priority={index < 2} />
-              <span className="block bg-white px-2 py-2 text-sm font-medium leading-snug">{item.name}</span>
-            </button>
-          </div>
+          <PhotoTile key={item.id} item={item} selected={item.id === value} priority={index < 2} onSelect={() => onChange(item.id)} />
         ))}
       </div>
       {filtered.length === 0 ? <p className="text-sm text-muted">No matches.</p> : null}
       {filtered.length > shown ? <button className="btn secondary min-h-11 w-fit" type="button" onClick={() => setShown((count) => count + 12)}>Show more</button> : null}
     </section>
+  );
+}
+
+/** One card. Looks with a back photo get a small Back toggle beside, not inside, the select button. */
+function PhotoTile({ item, selected, priority, onSelect }: { item: { id: string; name: string; image: boolean; backImage?: boolean }; selected: boolean; priority: boolean; onSelect: () => void }) {
+  const [back, setBack] = useState(false);
+  const side = item.backImage && back ? "back" : "front";
+  return (
+    <div role="listitem" className="relative">
+      <button type="button" aria-pressed={selected} className={`relative w-full overflow-hidden rounded-[14px] border bg-[#F3E6D8] text-left shadow-sm ${selected ? "border-[var(--brand)] ring-2 ring-[var(--brand)]" : "border-line"}`} onClick={onSelect}>
+        {selected ? <span className="check" aria-hidden="true">✓</span> : null}
+        <BridalLookCard key={side} id={item.id} name={item.name} image={item.image} priority={priority} side={side} />
+        <span className="block bg-white px-2 py-2 text-sm font-medium leading-snug">{item.name}</span>
+      </button>
+      {item.backImage && item.image ? (
+        <button
+          type="button"
+          className="absolute left-2 top-2 z-10 rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-semibold leading-none text-[#3E304B] shadow-sm backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand)]"
+          aria-label={`${back ? "Show front" : "Show back"} of ${item.name}`}
+          onClick={(event) => { event.stopPropagation(); setBack((value) => !value); }}
+        >
+          {back ? "Front" : "Back"}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
