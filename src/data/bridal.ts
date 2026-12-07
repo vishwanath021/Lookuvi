@@ -118,18 +118,6 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     events: ["wedding"],
   },
   {
-    id: "pelli-poola-jada",
-    name: "Pelli Poola Jada",
-    region: "Telugu",
-    style: "temple",
-    image: true,
-    outfit: true,
-    backImage: true,
-    blurb: "Pattu saree, long jasmine poola jada, temple gold",
-    prompt: "Telugu bride in a rich silk pattu saree with a contrast zari border, temple gold haram, nethichutti, jhumkas, and a round red bindi",
-    events: ["wedding"],
-  },
-  {
     id: "mangalagiri-maroon",
     name: "Mangalagiri Maroon",
     region: "Telugu",

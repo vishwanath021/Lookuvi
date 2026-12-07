@@ -163,7 +163,6 @@ describe("bridal hair catalogue photos", () => {
 describe("Telugu wedding looks with a back photo", () => {
   const added = [
     "kanjivaram-red-gold",
-    "pelli-poola-jada",
     "mangalagiri-maroon",
     "pochampally-ikat-bride",
     "dharmavaram-gold-bun",
@@ -172,9 +171,9 @@ describe("Telugu wedding looks with a back photo", () => {
     "royal-purple-pattu",
   ];
 
-  it("keeps the original three first and appends the eight new looks", () => {
+  it("keeps the original three first and appends the seven new looks", () => {
     const wedding = looksForEvent("wedding");
-    expect(wedding).toHaveLength(11);
+    expect(wedding).toHaveLength(10);
     expect(wedding.slice(0, 3).map((look) => look.name)).toEqual(["Telugu Muhurtham Classic", "Telangana Gadwal Bride", "Andhra Uppada Bride"]);
     expect(wedding.slice(3).map((look) => look.id)).toEqual(added);
   });
